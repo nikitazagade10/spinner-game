@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="ad.size" content="width=320,height=400">
+    <title>Google Ads</title>
+    <link rel="manifest" href="manifest.json">
+    <style type="text/css">
+    body {
+        margin: 0;
+        max-width: 400px;
+        text-align: center;
+        margin: 0 auto;
+        background: #fe8c0b;
+        width: 100%;
+        min-height: 100vh;
+        display: flex;
+        font-family: 'Montserrat', sans-serif;
+        position: relative;
+        overflow: hidden;
+        padding: 0;
+    }
+
+    .main-div {
+        margin: auto;
+        position: relative;
+        width: 320px;
+        height: 400px;
+    }
+    .main-img{
+        width: 320px;
+        height: 400px;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .content-img {
+        position: absolute;
+        top: 0rem;
+        text-align: center;
+        left: 0;
+        right: 0;
+        height: 100%;
+        transition: opacity 0.5s ease;
+    }
+
+    .content-img.hide {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .content-img .tab-win {
+        width: 150px;
+    margin: 0 auto;
+    top: 1rem;
+    position: absolute;
+    left: 0;
+    right: 0;
+    }
+
+    .machine {
+       position: absolute;
+    top: 6rem;
+    z-index: 11;
+    width: 220px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    }
+
+    .spin {
+           position: absolute;
+    top: 12rem;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    cursor: pointer;
+    width: 165px;
+    }
+
+    .spin-btn {
+        position: absolute;
+        top: 21rem;
+        left: 0;
+        right: 0;
+        margin: 0 auto;
+        cursor: pointer;
+        width: 150px;
+    }
+
+    .slot-wrapper {
+        display: flex;
+        justify-content: space-around;
+        max-width: 65%;
+        margin: 1rem auto;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 20rem;
+    }
+
+    .slot-machine {
+        width: 100px;
+        height: 100px;
+        overflow: hidden;
+        background: transparent;
+        border-radius: 10px;
+        position: relative;
+    }
+
+    #wheel {
+        transition: transform 5s ease-out;
+        transform-origin: center center;
+    }
+
+    .reel {
+        position: relative;
+        animation: none;
+    }
+
+    .reel img {
+        height: 100px;
+        width: 100%;
+        object-fit: contain;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    @keyframes spin-loop {
+        0% {
+            transform: translateY(0);
+        }
+
+        100% {
+            transform: translateY(-600px);
+        }
+    }
+
+    .final-div {
+        display: block;
+        position: absolute;
+        top: 5%;
+        transform: translateY(9%);
+        opacity: 0;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    .final-div.show {
+        display: block;
+        animation: bounceIn 0.8s ease forwards;
+    }
+
+    .final-div img {}
+
+    .slot-item {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .pin {
+            position: absolute;
+    top: 7rem;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    cursor: pointer;
+    z-index: 111;
+    width: 25px;
+    }
+
+    #cta-btn {
+        cursor: pointer;
+        top: 11rem;
+        position: absolute;
+        left: 0;
+        right: 0;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    @keyframes bounceIn {
+        0% {
+            opacity: 0;
+            transform: scale(0.3);
+        }
+
+        50% {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        70% {
+            transform: scale(0.95);
+        }
+
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+   
+    .result{
+      position: absolute;
+    z-index: -1;
+    left: 0;
+    top: 0rem;
+    width: 70%;
+    margin: 0 auto;
+    right: 0;
+    }
+    .bonus{
+        width: 200px;
+        margin-top: 1rem;
+    }
+    </style>
+</head>
+
+<body>
+    <div class="main-div">
+        <div class="main-img">
+            <img src="images/bg.jpg" alt="background">
+        </div>
+        <div class="content-img" onclick="spinReels()">
+            <img src="images/tab-win.png" class="tab-win" alt="tab">
+            <img src="images/wheels.png" class="machine" alt="machine" id="wheel">
+            <img src="images/pin.png" class="pin" alt="machine">
+            <img src="images/table.png" class="spin">
+            <img src="images/button.png" class="spin-btn" onclick="spinReels()" alt="spin button">
+        </div>
+        <div class="final-div" style="display:none">
+            <img src="images/result.png" class="result">
+            <img src="images/2k-Bonus1.png" alt="bonus" class="bonus">
+            <img src="images/CTA-Button.png" id="cta-btn" style="cursor:pointer;" alt="CTA Button">
+        </div>
+    </div>
+    <audio id="spinSound" src="images/spin.wav" preload="auto"></audio>
+    <audio id="resultSound" src="images/bg-sound.wav" preload="auto" autoplay></audio>
+    <script>
+    var clickTag = "https://rummycircle.onelink.me/Ujjb/n55ubzz3";
+
+     window.addEventListener("load", function () {
+      if (typeof FbPlayableAd !== 'undefined' && FbPlayableAd.onStart) {
+        FbPlayableAd.onStart();
+      }
+    });
+
+    document.getElementById("cta-btn").addEventListener("click", function () {
+      if (typeof FbPlayableAd !== 'undefined' && FbPlayableAd.onCTAClick) {
+        FbPlayableAd.onCTAClick();
+      }
+      window.open(clickTag, "_blank");
+    });
+
+
+    let isSpinning = false;
+    let rotation = 0;
+
+    function spinReels() {
+        if (isSpinning) return;
+        isSpinning = true;
+        const resultSound = document.getElementById('resultSound');
+        resultSound.muted = false; 
+        resultSound.play(); 
+
+        const wheel = document.getElementById('wheel');
+        const finalDiv = document.querySelector('.final-div');
+        const contentImg = document.querySelector('.content-img');
+        const spinSound = document.getElementById('spinSound');
+
+        const fullRotations = 5 * 360;
+        const segmentDegrees = 360 / 6;
+        const segmentIndex = 5; // ₹2000 BONUS segment
+        const offset = segmentDegrees / 2;
+
+        const stopAngle = 350 - (segmentIndex * segmentDegrees + offset);
+
+        rotation = rotation + fullRotations + stopAngle;
+        spinSound.currentTime = 0;
+        spinSound.play();
+
+        wheel.style.transform = `rotate(${rotation}deg)`;
+
+        setTimeout(() => {
+            spinSound.pause();
+            spinSound.currentTime = 0;
+            contentImg.style.display = "none"; // 👈 Hides the spinner area
+            finalDiv.style.display = "block";
+            finalDiv.classList.add("show");
+            isSpinning = false;
+            setTimeout(() => {
+              const resultSound = document.getElementById('resultSound');
+              resultSound.pause();
+              resultSound.currentTime = 0;
+          }, 3300); 
+        }, 5500);
+    }
+    </script>
+</body>
+
+</html>
